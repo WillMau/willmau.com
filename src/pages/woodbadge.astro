@@ -416,6 +416,7 @@ const timeline = [
   ['Nov 18 · Pathfinder Award', `Twin Rivers Council confirmed Troop 3054's Pathfinder Award. Its review called the calendar "excellent," the budget "thorough," and the succession plan "excellent with a clear plan for the future and the unit's sustainability." Those are the documents goals 2, 3 and 4 produced. The council counts 18 registered Scouts, up from 9 a year ago, and 19 registered adult leaders, all of them trained. That evening the committee approved the Oct 14 minutes and heard the Treasurer's report.`],
   ['Nov 20-22 · Foundations Weekend', `The weekend ran at Camp Wakpominee with 12 Scouts and 7 adults. Scouts ran almost everything while adults guided: they taught first aid, older Scouts taught newer Scouts knots and fire building, and the patrols cooked 12 different meals in two days. The Scouts debriefed before we left camp.`],
   ['Nov 23 · All five goals complete', `The weekend's planning procedure is posted, and next year's weekend is on the calendar for Nov 19-21, 2027. That closes the last of the 25 pass conditions, more than a year ahead of the ticket's deadline.`],
+  ['Dec 4 · Ticket complete', `My ticket counselor confirmed the ticket is complete, 76 days after it was approved on Sept 19. The beading ceremony is next.`],
 ];
 
 const draftingRules = [
@@ -456,13 +457,14 @@ const worked = ticketDone === ticketTotal;
 const workedOn = 'Nov 23, 2026';
 // Set once the ticket counselor has confirmed the finished ticket. The beads are then the only step left.
 const signedOff = true;
+const signedOffOn = 'Dec 4, 2026';
 const trail = [
   { label: 'Course weekends', when: 'Aug and Sept 2026', state: 'done' },
   { label: 'Ticket approved', when: 'Sept 19, 2026', state: 'done' },
   worked
     ? { label: 'Ticket worked', when: `${ticketTotal} of ${ticketTotal} pass conditions met, ${workedOn}`, state: 'done' }
     : { label: 'Working the ticket', when: `${ticketDone} of ${ticketTotal} pass conditions met${ticketPend ? `, ${ticketPend} in progress` : ''}`, state: 'now' },
-  ...(worked ? [{ label: 'Counselor sign‑off', when: signedOff ? 'Ticket confirmed complete' : 'My ticket counselor reviews the finished ticket', state: signedOff ? 'done' : 'now' }] : []),
+  ...(worked ? [{ label: 'Counselor sign‑off', when: signedOff ? `Ticket confirmed complete, ${signedOffOn}` : 'My ticket counselor reviews the finished ticket', state: signedOff ? 'done' : 'now' }] : []),
   { label: 'Beads', when: signedOff ? 'Beading ceremony to be scheduled' : 'By Mar 20, 2028', state: 'next' },
 ];
 ---
@@ -488,7 +490,7 @@ const trail = [
               the committee owns, so the troop runs well without depending on any
               one adult, including me.{' '}
               {worked
-                ? `All ${ticketTotal} pass conditions were met on ${workedOn}, nearly 16 months ahead of the deadline. ${signedOff ? `My ticket counselor has confirmed the ticket is complete, and the beading ceremony is next. This page is the evidence for each goal.` : `This page is the evidence for each, and my ticket counselor's review is next.`}`
+                ? `All ${ticketTotal} pass conditions were met on ${workedOn}, nearly 16 months ahead of the deadline. ${signedOff ? `My ticket counselor confirmed the ticket complete on ${signedOffOn}, 76 days after it was approved. The beading ceremony is next. This page is the evidence for each goal.` : `This page is the evidence for each, and my ticket counselor's review is next.`}`
                 : 'This page is the evidence, updated as the work moves.'}
             </p>
             <dl class="wb-meta">
