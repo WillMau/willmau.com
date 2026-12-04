@@ -32,7 +32,7 @@ import gilwell1919 from '../images/woodbadge/gilwell-1919.jpg';
   Kept off this page on purpose: volunteer and family names, the troop's
   bank details, and reviewer names and contact information.
 */
-const asOf = 'Nov 23, 2026';
+const asOf = 'Dec 4, 2026';
 const shotsTaken = 'Oct 14, 2026';
 
 type Kind = 'done' | 'pend' | 'sched';
@@ -454,14 +454,16 @@ const ticketTotal = goals.reduce((n, g) => n + progress(g).total, 0);
 // Once every pass condition is met, the ticket step is done and the counselor's sign-off becomes the current step.
 const worked = ticketDone === ticketTotal;
 const workedOn = 'Nov 23, 2026';
+// Set once the ticket counselor has confirmed the finished ticket. The beads are then the only step left.
+const signedOff = true;
 const trail = [
   { label: 'Course weekends', when: 'Aug and Sept 2026', state: 'done' },
   { label: 'Ticket approved', when: 'Sept 19, 2026', state: 'done' },
   worked
     ? { label: 'Ticket worked', when: `${ticketTotal} of ${ticketTotal} pass conditions met, ${workedOn}`, state: 'done' }
     : { label: 'Working the ticket', when: `${ticketDone} of ${ticketTotal} pass conditions met${ticketPend ? `, ${ticketPend} in progress` : ''}`, state: 'now' },
-  ...(worked ? [{ label: 'Counselor sign‑off', when: 'My ticket counselor reviews the finished ticket', state: 'now' }] : []),
-  { label: 'Beads', when: 'By Mar 20, 2028', state: 'next' },
+  ...(worked ? [{ label: 'Counselor sign‑off', when: signedOff ? 'Ticket confirmed complete' : 'My ticket counselor reviews the finished ticket', state: signedOff ? 'done' : 'now' }] : []),
+  { label: 'Beads', when: signedOff ? 'Beading ceremony to be scheduled' : 'By Mar 20, 2028', state: 'next' },
 ];
 ---
 
@@ -486,7 +488,7 @@ const trail = [
               the committee owns, so the troop runs well without depending on any
               one adult, including me.{' '}
               {worked
-                ? `All ${ticketTotal} pass conditions were met on ${workedOn}, nearly 16 months ahead of the deadline. This page is the evidence for each, and my ticket counselor's review is next.`
+                ? `All ${ticketTotal} pass conditions were met on ${workedOn}, nearly 16 months ahead of the deadline. ${signedOff ? `My ticket counselor has confirmed the ticket is complete, and the beading ceremony is next. This page is the evidence for each goal.` : `This page is the evidence for each, and my ticket counselor's review is next.`}`
                 : 'This page is the evidence, updated as the work moves.'}
             </p>
             <dl class="wb-meta">
